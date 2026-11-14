@@ -6,7 +6,8 @@ import {
     GET_PRODUCTSSLIDER,
     GET_SPECIALOFFERS,
     SEARCH_PRODUCTS,
-    GET_PRODUCTDETAIL
+    GET_PRODUCTDETAIL,
+    GET_RELATED_PRODUCTS
 } from "../graphql/queries";
 import { getOrderByValue } from "../utils/getOrderByValue";
 
@@ -91,11 +92,25 @@ const fetchProductDetail = async (slug) => {
     }
     return res.data.data.product;
 };
+//درخواست به سرور برای گرفتن محصولات مشابه و به غیر از خود محصول فعلی
+const fetchRelatedProducts=async(categorySlug , currentSlug)=>{
+    if(!categorySlug) return []
+
+    const res=await api.post("" , {
+        query:GET_RELATED_PRODUCTS,
+        variables:{categorySlug , currentSlug}
+    })
+     if (res.data.errors) {
+        throw new Error(res.data.errors[0].message);
+    }
+    return res.data.data.product;
+}
 export {
     fetchCategoryNav,
     fetchSearchProducts,
     fetchSpecialOffers,
     fetchProductsSlider,
     fetchProducts,
-    fetchProductDetail
+    fetchProductDetail,
+    fetchRelatedProducts
 };

@@ -9,10 +9,17 @@ import ProductInfo from "../components/ProductInfo";
 import Breadcrumb from "../components/Breadcrumb"
 import ProductSidebar from "../components/ProductSidebar";
 import ProductReviews from "../components/ProductReviews";
+import { useRelatedProducts } from "../hooks/useRelatedProducts";
+import RelatedProducts from "../components/RelatedProducts";
 
 function ProductDetail() {
   const { slug } = useParams();
   const { data: product, isLoading, error } = useProductDetail(slug);
+
+  //  دریافت محصولات مشابه (بعد از لود شدن محصول)
+  const categorySlug = product?.productCategory?.slug
+  const { data: relatedProducts, isLoading: relatedLoading } = useRelatedProducts(
+    categorySlug, slug)
 
   //استیت نظرات
   const [reviews, setReviews] = useState([
@@ -96,7 +103,9 @@ function ProductDetail() {
         {/* سایدبار خرید */}
         <ProductSidebar product={product} finalPrice={finalPrice} />
       </div>
+      <RelatedProducts products={relatedProducts} isLoading={relatedLoading} />
       <ProductReviews reviews={reviews} setReviews={setReviews} />
+
     </div>
   );
 }

@@ -121,11 +121,30 @@ query GetProductDetail($slug: String!) {
   }
 }
 `;
+// کوئری برای دریافت محصولات مشابه (همان دسته‌بندی)
+const GET_RELATED_PRODUCTS = `
+query GetRelatedProducts($category:String! , $currentSlug:String!) {
+  products(
+    orderBy: createdAt_DESC
+    where: {isAvailable: true, productCategory: {slug: $category}, slug_not: $currentSlug}
+  ) {
+    name
+    id
+    price
+    discountPercent
+    mainImage {
+      url
+    }
+    slug
+  }
+}
+`;
 export {
     GET_CATEGORY_NAV,
     SEARCH_PRODUCTS,
     GET_SPECIALOFFERS,
     GET_PRODUCTSSLIDER,
     GET_PRODUCTS,
-    GET_PRODUCTDETAIL
+    GET_PRODUCTDETAIL,
+    GET_RELATED_PRODUCTS
 };
