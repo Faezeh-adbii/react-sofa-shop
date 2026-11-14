@@ -98,12 +98,12 @@ const fetchRelatedProducts=async(categorySlug , currentSlug)=>{
 
     const res=await api.post("" , {
         query:GET_RELATED_PRODUCTS,
-        variables:{categorySlug , currentSlug}
+        variables:{ category:categorySlug , currentSlug}
     })
      if (res.data.errors) {
         throw new Error(res.data.errors[0].message);
     }
-    return res.data.data.product;
+    return res.data.data.products;
 }
 export {
     fetchCategoryNav,
