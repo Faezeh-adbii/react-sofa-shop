@@ -14,7 +14,7 @@ function ProductReviews({ reviews, setReviews }) {
     }
 
     return (
-        <div className=' mt-12  md:mt-15 lg:mt-20'>
+        <div className=' mt-12  md:mt-15 lg:mt-14'>
             <h2 className="text-xl md:text-2xl font-bold text-gray-800 mb-6 flex items-center gap-2 border-b border-gray-200 pb-4">
                 <FaRegComments className="text-pink-700 text-2xl" />
                 نظرات کاربران

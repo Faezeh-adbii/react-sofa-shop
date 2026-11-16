@@ -12,6 +12,7 @@ import "./styles/index.css";
 import "./styles/fonts.css";
 import { defaultOptions } from "./configs/reactQuery.js";
 import UserProvider from "./context/UserContext.jsx";
+import CartProvider from "./context/CartContext.jsx";
 
 const httpLink = new HttpLink({
   uri: import.meta.env.VITE_APP_GRAPHCMS,
@@ -32,11 +33,13 @@ createRoot(document.getElementById("root")).render(
       <ReactQueryDevtools initialIsOpen={false} /> {/* اضافه شد */}
       <ApolloProvider client={client}>
         <BrowserRouter>
-          <UserProvider>
-            <Layout>
-              <App />
-            </Layout>
-          </UserProvider>
+          <CartProvider>
+            <UserProvider>
+              <Layout>
+                <App />
+              </Layout>
+            </UserProvider>
+          </CartProvider>
         </BrowserRouter>
       </ApolloProvider>
     </QueryClientProvider>

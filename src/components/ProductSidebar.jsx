@@ -2,8 +2,12 @@ import React from "react";
 import { IoMdCall, IoMdCart, IoMdInformationCircleOutline } from "react-icons/io";
 import { FaPhoneAlt, FaShieldAlt } from "react-icons/fa";
 import { benefitsList } from "../constants/benefitsList";
+import { useCart } from "../hooks/useCart";
 
 function ProductSidebar({ product, finalPrice }) {
+  //گرفتن تابع از context
+  const {addToCart}=useCart()
+
   return (
     <>
       {/* نسخه دسکتاپ  */}
@@ -34,7 +38,7 @@ function ProductSidebar({ product, finalPrice }) {
             </div>
           </div>
           <div className=" md:flex md:gap-x-8 lg:block md:mb-1 lg:mb-0">
-            <button className="w-full bg-box hover:bg-pink-800 text-white font-bold py-3 rounded-xl transition shadow-md flex items-center justify-center gap-2 lg:mb-4 ">
+            <button onClick={()=>addToCart(product)}  className="w-full bg-box hover:bg-pink-800 text-white font-bold py-3 rounded-xl transition shadow-md flex items-center justify-center gap-2 lg:mb-4 ">
               <IoMdCart size={20} />
               افزودن به سبد خرید
             </button>
@@ -87,7 +91,7 @@ function ProductSidebar({ product, finalPrice }) {
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <button className="flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 bg-gray-100 text-gray-700 rounded-xl transition hover:bg-gray-200">
+            <button onClick={()=>addToCart(product)} className="flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 bg-gray-100 text-gray-700 rounded-xl transition hover:bg-gray-200">
               <FaPhoneAlt size={16} />
             </button>
 
