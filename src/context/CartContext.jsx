@@ -18,13 +18,19 @@ function CartProvider({ children }) {
             }
         })
     }
+
+    //  تابع حذف محصول از سبد خرید 
+    const removeFromCart = (productId) => {
+        setCartItems((prevItems) => prevItems.filter(i => i.id !== productId))
+    }
+
     //تابع  تعداد کل آیتم سبد خرید
     const cartCount = cartItems.reduce(
         (total, item) => total + item.quantity,
         0
     )
     return (
-        <CartContext.Provider value={{ cartItems, addToCart, cartCount }}>
+        <CartContext.Provider value={{ cartItems, addToCart, cartCount , removeFromCart }}>
             {children}
         </CartContext.Provider>
     )
