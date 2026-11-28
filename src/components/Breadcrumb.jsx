@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 import Loader from "./loader/Loader";
 
-function Breadcrumb({ categoryName, productName }) {
+function Breadcrumb({ categoryName, productName, isCheckout = false }) {
 
   const isProductsPage = categoryName === "محصولات";
   const isCategoryPage = categoryName && categoryName !== "محصولات";
@@ -16,29 +16,44 @@ function Breadcrumb({ categoryName, productName }) {
         </Link>
       </li>
       <li className="text-gray-300">/</li>
-      {/* بودن در صفحه products*/}
-      {isProductsPage ? (
-        <li className="text-pink-800 font-bold">محصولات</li>
-      ) : (
-        <li>
-          <Link to="/products" className="hover:text-pink-700 transition-colors">
-            محصولات
-          </Link>
-        </li>
-      )}
-
-      {/* بودن در صفحه CategoryPage*/}
-      {isCategoryPage && (
+      {isCheckout ? (
         <>
+          <li>
+            <Link to="/products" className="hover:text-pink-700 transition-colors">
+              محصولات
+            </Link>
+          </li>
           <li className="text-gray-300">/</li>
-          <li className="text-pink-800 font-bold">{categoryName}</li>
+          <li className="text-pink-800 font-bold">تسویه حساب</li>
         </>
-      )}
-      {/* بودن در صفحه productDetail*/}
-      {productName && (
+      ) : (
         <>
-          <li className="text-gray-300">/</li>
-          <li className="text-pink-800 font-bold">{productName}</li>
+          {/* صفحه محصولات */}
+          {isProductsPage ? (
+            <li className="text-pink-800 font-bold">محصولات</li>
+          ) : (
+            <li>
+              <Link to="/products" className="hover:text-pink-700 transition-colors">
+                محصولات
+              </Link>
+            </li>
+          )}
+
+          {/* صفحه دسته‌بندی */}
+          {isCategoryPage && (
+            <>
+              <li className="text-gray-300">/</li>
+              <li className="text-pink-800 font-bold">{categoryName}</li>
+            </>
+          )}
+
+          {/* صفحه جزئیات محصول */}
+          {productName && (
+            <>
+              <li className="text-gray-300">/</li>
+              <li className="text-pink-800 font-bold">{productName}</li>
+            </>
+          )}
         </>
       )}
     </ul>
