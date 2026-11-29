@@ -1,6 +1,7 @@
 import React from "react";
+import { steps } from "../constants/steps";
 
-function Stepper({ steps, activeIndex }) {
+function Stepper({ activeIndex }) {
   return (
     <div className="flex justify-center items-center mt-10 lg:mt-0 ">
       {steps.map((step, index) => (

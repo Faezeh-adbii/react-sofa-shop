@@ -7,9 +7,7 @@ import {
   FaTrashAlt,
   FaShoppingBag,
   FaPhoneAlt,
-  FaTruck,
   FaCreditCard,
-  FaShoppingCart
 } from "react-icons/fa";
 import { MdOutlineShoppingCart } from "react-icons/md";
 
@@ -20,14 +18,8 @@ import LoginRequiredModal from "../components/LoginRequiredModal";
 import Breadcrumb from "../components/Breadcrumb";
 import Stepper from "../components/Stepper";
 import EmptyCart from "../components/EmptyCart";
-
-const steps = [
-  { icon: <FaShoppingCart size={22} /> },
-  { icon: <FaTruck size={22} /> },
-  { icon: <FaCreditCard size={22} /> },
-];
 function Checkout() {
-  
+
   //دریافت از context
   const {
     selectedItems,
@@ -57,7 +49,7 @@ function Checkout() {
   };
   // سبد خالی
   if (selectedItems.length === 0) {
-   return <EmptyCart />
+    return <EmptyCart />
   }
   return (
     <div className="container py-8 mt-4 lg:mt-7">
@@ -65,7 +57,7 @@ function Checkout() {
       <Breadcrumb isCheckout={true} />
 
       {/* Stepper */}
-      <Stepper steps={steps} activeIndex={0} />
+      <Stepper activeIndex={0} />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-10 sm:mt-13 md:mt-16">
         {/*  لیست محصولات  */}
