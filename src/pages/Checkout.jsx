@@ -46,6 +46,7 @@ function Checkout() {
       return;
     }
     setCheckout(true); // شروع فرآیند تسویه
+    navigate("/shipping")
   };
   // سبد خالی
   if (selectedItems.length === 0) {
