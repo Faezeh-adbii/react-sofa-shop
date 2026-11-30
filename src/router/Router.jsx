@@ -13,6 +13,7 @@ import CategoryPage from "../pages/CategoryPage";
 import Products from "../pages/Products";
 import Login from "../pages/auth/Login";
 import Shipping from "../pages/Shipping";
+import Payment from "../pages/Payment";
 
 function Router() {
   return (
@@ -23,11 +24,12 @@ function Router() {
       <Route path="/organization" element={<Organization />} />
       <Route path="/installmentSales" element={<InstallmentSales />} />
       <Route path="/contact" element={<Contact />} />
-      <Route path="/products" element={ <Products/> } />
+      <Route path="/products" element={<Products />} />
       <Route path="/product/:slug" element={<ProductDetail />} />
       <Route path="/category/:slug" element={<CategoryPage />} />
-      <Route path="/login" element={ <Login/> } />
-      <Route path="/shipping" element={ <Shipping/> } />
+      <Route path="/login" element={<Login />} />
+      <Route path="/shipping" element={<Shipping />} />
+      <Route path="/payment" element={<Payment />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );
