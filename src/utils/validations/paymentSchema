@@ -1,0 +1,16 @@
+import z from "zod";
+
+const paymentSchema = z.object({
+    cardNumber: z
+        .string()
+        .length(16, "شماره کارت باید دقیقاً ۱۶ رقم باشد.")
+        .regex(/^\d+$/, "شماره کارت فقط باید شامل اعداد باشد."),
+    cvv2: z
+        .string()
+        .length(3, "CVV2 باید دقیقاً ۳ رقم باشد.")
+        .regex(/^\d+$/, "CVV2 فقط باید شامل اعداد باشد."),
+    expiryDate: z
+        .string()
+        .length(5, "تاریخ انقضا باید ۵ کاراکتر باشد (مثلاً 12/05)."),
+});
+export {paymentSchema}
