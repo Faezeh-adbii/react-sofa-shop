@@ -9,7 +9,7 @@ function Stepper({ activeIndex }) {
           
           {/* دایره مرحله (آیکون یا شماره) */}
           <div
-            className={`w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center  font-bold transition-all duration-300 ${
+            className={`w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center  font-bold transition-all duration-300 ${
               index <= activeIndex
                 ? "bg-pink-700 text-white shadow-lg shadow-pink-700/30"
                 : "bg-page text-gray-500"
