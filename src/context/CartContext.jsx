@@ -107,10 +107,10 @@ function CartProvider({ children }) {
             dispatch({ type: ACTIONS.DECREASE_QUANTITY, payload: productId }),
         []
     );
-    const clearCart = useCallback(() => dispatch({ dispatch: ACTIONS.CLEAR_CART }),
+    const clearCart = useCallback(() => dispatch({ type: ACTIONS.CLEAR_CART }),
         []
     );
-    const setCheckout = useCallback(value => dispatch({ dispatch: ACTIONS.SET_CHECKOUT, payload: value }),
+    const setCheckout = useCallback(value => dispatch({ type: ACTIONS.SET_CHECKOUT, payload: value }),
         []
     );
 
