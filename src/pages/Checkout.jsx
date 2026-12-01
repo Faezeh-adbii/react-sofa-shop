@@ -227,7 +227,7 @@ function Checkout() {
                 className="flex items-center justify-center gap-1.5 sm:gap-2 bg-box hover:bg-pink-800 text-white font-bold py-3 sm:py-3.5 px-8 sm:px-8 rounded-xl transition shadow-lg shadow-pink-700/30 text-sm sm:text-sm disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {isSubmitting ? (
-                  <span className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+                  <Loader size={25} />
                 ) : (
                   <>
                     <MdOutlineShoppingCart size={20} />
