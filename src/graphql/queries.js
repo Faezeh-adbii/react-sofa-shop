@@ -80,6 +80,7 @@ query GetProducts( $where: ProductWhereInput, $orderBy:ProductOrderByInput){
     id
     name
     price
+    slug
     discountPercent
     manufacturerCity
     mainImage {
