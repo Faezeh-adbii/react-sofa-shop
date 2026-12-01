@@ -20,7 +20,6 @@ function FormButton({ isLoading, children, icon: Icon, ...props }) {
       {isLoading ? (
         <>
           <Loader size={25} color="#ffff "/>
-          <span>در حال پردازش...</span>
         </>
       ) : (
         <>
