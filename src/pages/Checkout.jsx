@@ -18,6 +18,7 @@ import LoginRequiredModal from "../components/LoginRequiredModal";
 import Breadcrumb from "../components/Breadcrumb";
 import Stepper from "../components/Stepper";
 import EmptyCart from "../components/EmptyCart";
+import Loader from "../components/loader/Loader";
 function Checkout() {
 
   //دریافت از context
@@ -189,13 +190,12 @@ function Checkout() {
             >
               {isSubmitting ? (
                 <>
-                  <span className="w-6 h-6 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
-                  <span>در حال پردازش...</span>
+                <Loader size={25} />
                 </>
               ) : (
                 <>
                   <span>پرداخت و ثبت سفارش</span>
-                  <FaChevronLeft size={14} className="mt-1" />
+                  <FaChevronLeft size={14} />
                 </>
               )}
             </button>
