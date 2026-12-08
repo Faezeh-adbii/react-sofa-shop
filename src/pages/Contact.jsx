@@ -38,13 +38,12 @@ function Contact() {
   return (
     <div className="relative min-h-screen bg-gray-50 overflow-hidden pb-8 sm:pb-14">
       {/* افکت‌های پس‌زمینه */}
-      <BackgroundBlobs/>
+      <BackgroundBlobs />
 
       <div className="container relative z-10 py-8 mt-4 lg:mt-7 px-4 sm:px-6">
         {/* راهنما*/}
         <Breadcrumb categoryName="تماس با ما" />
 
-        {/* هدر صفحه */}
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-16 mt-6 sm:mt-10">
           <span className="inline-block py-1 px-3 sm:px-4 rounded-full bg-pink-100 text-pink-700 text-xs sm:text-sm font-bold mb-3 sm:mb-4">
             پشتیبانی ۲۴ ساعته
@@ -73,23 +72,19 @@ function Contact() {
                   {contactItems.map(item => (
                     <div
                       key={item.id}
-                      className="flex flex-col items-center lg:items-start w-full gap-2"
+                      className="grid grid-cols-[auto_1fr] gap-3 sm:gap-4 w-full justify-center lg:justify-start items-start"
                     >
-                      <div className="flex flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4 w-full lg:w-auto">
-                        <div className="bg-white/10 p-2.5 sm:p-3 rounded-xl sm:rounded-2xl group-hover:bg-white/20 transition-all duration-300 shrink-0">
-                          {item.icon}
-                        </div>
-                        <h4 className="font-semibold text-[0.89rem] sm:text-sm text-pink-200">
+                      <div className="bg-white/10 p-2.5 sm:p-3 rounded-xl sm:rounded-2xl group-hover:bg-white/20 transition-all duration-300 mt-0.5">
+                        {item.icon}
+                      </div>
+                      <div className="flex flex-col text-right justify-center">
+                        <h4 className="font-semibold  text-pink-200 mb-1">
                           {item.title}
                         </h4>
-                      </div>
-
-                      <div className="text-center lg:text-right w-full lg:pr-14">
-                        <div className=" text-gray-300 leading-5 sm:leading-6">
+                        <div className="text-gray-300 leading-5 sm:leading-6">
                           {item.content}
                         </div>
                       </div>
-
                     </div>
                   ))}
                 </div>
@@ -117,7 +112,7 @@ function Contact() {
             </div>
           </div>
 
-          {/* ستون راست: فرم (سفید) */}
+          {/*   فرم  */}
           <div className="lg:w-3/5 p-6 sm:p-10 lg:p-12 bg-white">
             <h3 className="text-lg sm:text-2xl font-bold text-gray-800 mb-1 sm:mb-2">پیام خود را ارسال کنید</h3>
             <p className="text-xs sm:text-sm text-gray-500 mb-6 sm:mb-8">معمولاً در کمتر از ۲ ساعت پاسخ می‌دهیم.</p>
