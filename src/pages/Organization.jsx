@@ -5,11 +5,13 @@ import { Link } from "react-router-dom";
 import { organizations } from "../constants/organization";
 import Breadcrumb from "../components/Breadcrumb";
 import { benefits } from "../constants/benefits"
+import  BackgroundBlobs from "../components/BackgroundBlobs"
 
 function Organization() {
 
   return (
-    <div className="container py-8 mt-4 lg:mt-7">
+    <div className="container relative bg-gray-50 overflow-hidden pb-8 pt-15">
+      <BackgroundBlobs/>
       {/* مسیر راهنما */}
       <Breadcrumb categoryName="سازمان‌های طرف قرارداد" />
 
